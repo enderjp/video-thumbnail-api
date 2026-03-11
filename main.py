@@ -17,6 +17,11 @@ def healthcheck() -> dict[str, str]:
     return {"status": "ok", "message": "API lista. Usa POST /thumbnail"}
 
 
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
+
+
 @app.post("/thumbnail")
 async def create_thumbnail(
     video: UploadFile = File(...),

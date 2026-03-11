@@ -18,6 +18,7 @@ La API quedara disponible en:
 
 - `http://127.0.0.1:8000`
 - Swagger UI: `http://127.0.0.1:8000/docs`
+- Health check: `http://127.0.0.1:8000/health`
 
 ## 3) Endpoint
 
@@ -36,4 +37,16 @@ curl -X POST "http://127.0.0.1:8000/thumbnail?second=2.5" \
   -H "Content-Type: multipart/form-data" \
   -F "video=@mi_video.mp4" \
   --output thumbnail.jpg
+```
+
+## Health check en Render
+
+1. En tu servicio de Render, ve a `Settings`.
+2. En `Health Check Path`, configura: `/health`.
+3. Guarda cambios y redeploy.
+
+Puedes probar localmente:
+
+```bash
+curl http://127.0.0.1:8000/health
 ```
